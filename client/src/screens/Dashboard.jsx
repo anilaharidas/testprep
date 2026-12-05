@@ -8,7 +8,7 @@ import OtpStep from '../OtpStep.jsx';
 import QuizFlow from '../QuizFlow.jsx';
 
 export default function Dashboard() {
-  const { account, setAccount, logout } = useAuth();
+  const { account, setAccount } = useAuth();
   const cfg = useAppConfig();
   const [error, setError] = useState(null);
   const [verifying, setVerifying] = useState(false);
@@ -62,20 +62,8 @@ export default function Dashboard() {
     );
   }
 
-  const headerSlot = (
+  const headerSlot = (!account.phoneVerified || error) && (
     <>
-      <div className="dashboard-head">
-        <div>
-          <h1 style={{ marginBottom: 2 }}>{account.name}</h1>
-        </div>
-        <button className="btn ghost" onClick={logout}>
-          Log out
-        </button>
-      </div>
-      <p className="sub" style={{ marginTop: 12 }}>
-        {account.whatsappNumber} · joined {new Date(account.createdAt + 'Z').toLocaleDateString()}
-      </p>
-
       {!account.phoneVerified && (
         <Notice kind="warn">
           Verification pending.{' '}

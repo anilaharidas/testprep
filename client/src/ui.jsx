@@ -1,13 +1,31 @@
 import { useEffect, useRef, useState } from 'react';
 
-export function Shell({ children }) {
+export function Shell({ children, profile }) {
   return (
     <div className="app-shell">
       <div className="brand-row">
-        <span className="brand-mark">TP</span>
-        <span>Test Prep</span>
+        <div className="brand-mark-row">
+          <span className="brand-mark">TP</span>
+          <span>Test Prep</span>
+        </div>
+        {profile}
       </div>
       {children}
+    </div>
+  );
+}
+
+/** Persistent name/phone/logout shown on every authenticated page, in Shell's brand row. */
+export function ProfileBadge({ name, phone, onLogout }) {
+  return (
+    <div className="profile-badge">
+      <div className="profile-info">
+        <span className="profile-name">{name}</span>
+        <span className="profile-phone">{phone}</span>
+      </div>
+      <button type="button" className="btn-link profile-logout" onClick={onLogout}>
+        Log out
+      </button>
     </div>
   );
 }
